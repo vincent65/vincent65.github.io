@@ -63,43 +63,51 @@ export const projects: Project[] = [
   },
 ];
 
-// Reading page. Edit freely: anything in an empty list is hidden.
-export type Book = {
+// Reading page.
+export type Resource = {
   title: string;
-  author: string;
+  /** Who wrote it, shown in gray after the title. */
+  by?: string;
   href?: string;
+  /** Optional one-line description. */
   note?: string;
 };
 
 export const reading = {
-  updated: 'December 2026',
-
-  // What you're into right now: topics, courses, papers, rabbit holes.
-  into: [
+  // Shown first: writing you've read through and recommend.
+  favorites: [
     {
-      title: 'GPU kernel programming',
-      note: 'Memory coalescing, tiling, and why my first MoE dispatch kernel was slow.',
+      title: "Aleksa Gordić's blog",
+      href: 'https://www.aleksagordic.com/blog',
+      note: 'Deep dives into LLM inference engines and GPU internals.',
     },
     {
-      title: 'LLM serving systems',
-      note: 'KV-cache management, scheduling, and preemption in engines like vLLM and SGLang.',
+      title: 'How to Scale Your Model',
+      by: 'Google DeepMind',
+      href: 'https://jax-ml.github.io/scaling-book/',
+      note: 'How LLMs are parallelized and scaled across TPUs and GPUs.',
     },
     {
-      title: 'Offline reinforcement learning',
-      note: 'CQL and IQL, and when learned policies beat simple heuristics.',
+      title: 'LMSYS blog',
+      href: 'https://www.lmsys.org/blog',
+      note: 'LLM serving, SGLang, and open model evaluation.',
     },
-  ] as { title: string; note?: string; href?: string }[],
+    {
+      title: 'Modal blog',
+      href: 'https://modal.com/blog',
+      note: 'GPUs, inference, and the infrastructure behind them.',
+    },
+  ] as Resource[],
 
   current: [
     {
-      title: 'The Physics of LLM Inference',
-      author: 'Elliot Arledge',
-      note: 'Working through it chapter by chapter with the companion code.',
+      title: 'CS 336: Language Modeling from Scratch',
+      by: 'Stanford',
+      href: 'https://cs336.stanford.edu/',
     },
-  ] as Book[],
-
-  // Books you've finished. Newest first.
-  finished: [
-    // { title: 'Programming Massively Parallel Processors', author: 'Hwu, Kirk, El Hajj', note: '...' },
-  ] as Book[],
+    {
+      title: 'Programming Pearls',
+      by: 'Jon Bentley',
+    },
+  ] as Resource[],
 };
