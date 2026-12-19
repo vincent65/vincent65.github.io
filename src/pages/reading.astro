@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import { reading } from '../data/site';
+
+const sections = [
+  { id: 'into', title: 'Currently into', items: reading.into.map((i) => ({ ...i, author: undefined as string | undefined })) },
+  { id: 'reading', title: 'Reading', items: reading.current },
+  { id: 'finished', title: 'Finished', items: reading.finished },
+].filter((s) => s.items.length > 0);
+---
+
+<Base narrow title="Reading" description="What Vincent Yip is reading, learning, and currently into.">
+  <div class="wrap wrap-narrow">
+    <h1 class="page-title">Reading</h1>
+    <p class="page-lede">What I'm reading and learning right now. Updated {reading.updated}.</p>
+
+    {
+      sections.map((s) => (
+        <section aria-labelledby={s.id}>
+          <h2 id={s.id}>{s.title}</h2>
+          <ul>
+            {s.items.map((item) => (
+              <li>
+                <p class="title">
+                  {item.href ? (
+                    <a class="link" href={item.href} target="_blank" rel="noopener">
+                      {item.title}
+                    </a>
+                  ) : (
+                    item.title
+                  )}
+                  {item.author && <span class="author"> by {item.author}</span>}
+                </p>
+                {item.note && <p class="note">{item.note}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  section {
+    margin-top: 48px;
+  }
+  h2 {
+    margin: 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .author {
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .note {
+    margin: 4px 0 0;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+</style>

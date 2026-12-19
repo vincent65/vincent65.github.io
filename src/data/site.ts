@@ -1,71 +1,23 @@
 // Single source of truth for everything personal on the site.
-// Edit this file to update your bio, links, experience, projects, and interests.
+// The bio itself lives in src/pages/index.astro.
 
 export const site = {
   name: 'Vincent Yip',
-  // Shown in <title> on the home page and in search results. Keep it short and specific.
-  title: 'Vincent Yip - ML systems, Stanford CS',
+  // Shown in <title> on the home page and in search results.
+  title: 'Vincent Yip',
   // Meta description: ~150 characters, written for a human skimming Google results.
   description:
     'Vincent Yip is a computer science student at Stanford working on machine learning systems: GPU kernels, LLM inference, and tools for AI agents.',
-  tagline: 'CS @ Stanford. I work on machine learning systems.',
-  location: 'Stanford, CA',
   email: 'yipvincent52@gmail.com',
 };
 
-export const socials = [
-  { label: 'GitHub', href: 'https://github.com/vincent65', icon: 'github' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/yipvincent52/', icon: 'linkedin' },
-  { label: 'Email', href: 'mailto:yipvincent52@gmail.com', icon: 'mail' },
-  // { label: 'X', href: 'https://x.com/your-handle', icon: 'x' },
-  // { label: 'Google Scholar', href: 'https://scholar.google.com/...', icon: 'scholar' },
-] as const;
-
-export const interests = [
-  'ML systems',
-  'LLM inference',
-  'GPU kernels',
-  'Reinforcement learning',
-  'Brain-computer interfaces',
-  'Robotics',
-  'AI agents',
-  'Markets',
-  'Tennis',
-  'Poker',
-];
-
-export type Experience = {
-  org: string;
-  role: string;
-  period: string;
-  summary: string;
-  href?: string;
-};
-
-// TODO: add your recent roles from LinkedIn (the draft only has what was in the 2024 portfolio repo).
-export const experience: Experience[] = [
-  {
-    org: 'Stanford University',
-    role: 'B.S. Computer Science',
-    period: '2024 - present',
-    summary:
-      'Coursework in machine learning, NLP, deep RL, and parallel computing (CS 229, CS 224N, CS 224R, CME 213, CS 146S).',
-    href: 'https://cs.stanford.edu',
-  },
-  {
-    org: 'Tarsadia Capital',
-    role: 'Software Engineering Intern',
-    period: 'Summers 2022, 2023',
-    summary:
-      'Built an AI financial-statement reader that cut review time by 40% and automated month-end reconciliation, using live Bloomberg data.',
-  },
-  {
-    org: 'Stony Brook University',
-    role: 'Research Intern, Prof. Shuai Mu',
-    period: 'Summer 2022',
-    summary:
-      'Integrated eRPC into DepFast, a C++ framework for distributed systems, reducing request latency by 43% on a 10-node benchmark.',
-  },
+// Shown under the bio on the home page and in the footer.
+export const links = [
+  { label: 'GitHub', href: 'https://github.com/vincent65' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/yipvincent52/' },
+  { label: 'Email', href: 'mailto:yipvincent52@gmail.com' },
+  // { label: 'Twitter/X', href: 'https://x.com/your-handle' },
+  // { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=...' },
 ];
 
 export type Project = {
@@ -124,3 +76,44 @@ export const projects: Project[] = [
     href: 'https://github.com/vincent65/ik_config_editor',
   },
 ];
+
+// Reading page. Edit freely: anything in an empty list is hidden.
+export type Book = {
+  title: string;
+  author: string;
+  href?: string;
+  note?: string;
+};
+
+export const reading = {
+  updated: 'December 2026',
+
+  // What you're into right now: topics, courses, papers, rabbit holes.
+  into: [
+    {
+      title: 'GPU kernel programming',
+      note: 'Memory coalescing, tiling, and why my first MoE dispatch kernel was slow.',
+    },
+    {
+      title: 'LLM serving systems',
+      note: 'KV-cache management, scheduling, and preemption in engines like vLLM and SGLang.',
+    },
+    {
+      title: 'Offline reinforcement learning',
+      note: 'CQL and IQL, and when learned policies beat simple heuristics.',
+    },
+  ] as { title: string; note?: string; href?: string }[],
+
+  current: [
+    {
+      title: 'The Physics of LLM Inference',
+      author: 'Elliot Arledge',
+      note: 'Working through it chapter by chapter with the companion code.',
+    },
+  ] as Book[],
+
+  // Books you've finished. Newest first.
+  finished: [
+    // { title: 'Programming Massively Parallel Processors', author: 'Hwu, Kirk, El Hajj', note: '...' },
+  ] as Book[],
+};

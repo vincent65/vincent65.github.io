@@ -1,12 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
 import portrait from '../assets/vincent.jpg';
-import { site, socials, interests, experience, projects } from '../data/site';
-import { getPosts, formatDate } from '../lib/posts';
-
-const recent = (await getPosts()).slice(0, 3);
+import { site, links } from '../data/site';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -17,369 +13,104 @@ const jsonLd = {
   jobTitle: 'Computer Science Student',
   description: site.description,
   affiliation: { '@type': 'CollegeOrUniversity', name: 'Stanford University' },
-  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Stanford University' },
-  knowsAbout: interests,
-  sameAs: socials.filter((s) => s.href.startsWith('http')).map((s) => s.href),
+  email: `mailto:${site.email}`,
+  sameAs: links.filter((l) => l.href.startsWith('http')).map((l) => l.href),
 };
 ---
 
-<Base jsonLd={jsonLd}>
-  <section class="hero">
+<Base jsonLd={jsonLd} footer={false}>
+  <div class="wrap wrap-narrow home">
+    <h1 class="page-title">Hi, I'm Vincent.</h1>
+
     <div class="intro">
-      <h1 class="page-title">Hi, I'm Vincent.</h1>
-      <p class="tagline">{site.tagline}</p>
+      <Image class="portrait" src={portrait} alt="Vincent Yip" width={440} height={440} quality={85} loading="eager" fetchpriority="high" />
+
+      <!-- Bio: replace these paragraphs with your own. -->
       <div class="bio">
         <p>
-          I study computer science at Stanford. Most of what I build sits where machine learning meets systems: making
-          large models train and serve faster, and building the tools that make that work easier.
+          I study computer science at <a class="link" href="https://cs.stanford.edu" target="_blank" rel="noopener">Stanford</a>. I'm broadly interested in
+          machine learning systems.
         </p>
         <p>
-          Lately that has meant writing CUDA kernels for mixture-of-experts layers, using reinforcement learning to schedule
-          requests in LLM serving engines, and building tools for coding agents. I have also worked on brain-to-text
-          decoding, generative models, and humanoid motion retargeting.
+          Lately I've been writing CUDA kernels for mixture-of-experts layers, using reinforcement learning to schedule
+          requests in LLM serving engines, and building tools for coding agents.
         </p>
         <p>
-          I grew up in New York City. Outside of work I play tennis, think about markets, and play more poker than I should.
-          I write here about what I'm learning.
+          I write about what I'm learning on my <a class="link" href="/blog/">blog</a>, and keep a list of what
+          I'm <a class="link" href="/reading/">reading</a>.
+        </p>
+        <p>
+          Feel free to reach out at <a class="link" href={`mailto:${site.email}`}>{site.email}</a> if you'd like to chat.
         </p>
       </div>
-      <div class="socials">
-        {
-          socials.map((s) => (
-            <a class="pill" href={s.href} {...(s.href.startsWith('http') ? { rel: 'me noopener', target: '_blank' } : {})}>
-              <Icon name={s.icon} size={16} />
-              <span>{s.label}</span>
-            </a>
-          ))
-        }
-      </div>
     </div>
-    <div class="portrait">
-      <Image src={portrait} alt="Portrait of Vincent Yip" width={560} height={560} quality={85} loading="eager" fetchpriority="high" />
-    </div>
-  </section>
 
-  <section class="section">
-    <div class="section-head">
-      <h2 class="section-title">Interests</h2>
-    </div>
-    <ul class="interests">
-      {interests.map((i) => <li class="chip chip-muted">{i}</li>)}
-    </ul>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <h2 class="section-title">Experience</h2>
-      <a class="section-link" href="https://www.linkedin.com/in/yipvincent52/" target="_blank" rel="noopener">Full profile on LinkedIn</a>
-    </div>
-    <ol class="timeline">
+    <nav class="links" aria-label="Elsewhere">
       {
-        experience.map((e) => (
-          <li>
-            <div class="when">{e.period}</div>
-            <div class="what">
-              <h3>
-                {e.href ? (
-                  <a href={e.href} target="_blank" rel="noopener">
-                    {e.org}
-                  </a>
-                ) : (
-                  e.org
-                )}
-              </h3>
-              <p class="role">{e.role}</p>
-              <p class="summary">{e.summary}</p>
-            </div>
-          </li>
-        ))
-      }
-    </ol>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <h2 class="section-title">Selected projects</h2>
-      <a class="section-link" href="/projects/">All projects</a>
-    </div>
-    <div class="project-grid">
-      {
-        projects.slice(0, 4).map((p) => (
-          <a class="project" href={p.href} target="_blank" rel="noopener">
-            <div class="project-top">
-              <h3>{p.name}</h3>
-              <Icon name="arrow-up-right" size={16} />
-            </div>
-            <p>{p.blurb}</p>
-            <div class="project-tags">
-              {p.note && <span class="chip">{p.note}</span>}
-              {p.tags.map((t) => (
-                <span class="chip chip-muted">{t}</span>
-              ))}
-            </div>
+        links.map((l) => (
+          <a class="link" href={l.href} {...(l.href.startsWith('http') ? { rel: 'me noopener', target: '_blank' } : {})}>
+            {l.label}
           </a>
         ))
       }
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <h2 class="section-title">Recent writing</h2>
-      <a class="section-link" href="/blog/">All posts</a>
-    </div>
-    {
-      recent.length === 0 ? (
-        <p class="empty">Nothing here yet.</p>
-      ) : (
-        <ul class="writing">
-          {recent.map((post) => (
-            <li>
-              <a href={`/blog/${post.id}/`}>
-                <span class="w-title">
-                  {post.data.title}
-                  {post.data.draft && <span class="chip chip-draft">Draft</span>}
-                </span>
-                <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-              </a>
-            </li>
-          ))}
-        </ul>
-      )
-    }
-  </section>
+    </nav>
+  </div>
 </Base>
 
 <style>
-  .hero {
+  .home {
+    padding-bottom: 48px;
+  }
+  .intro {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 280px;
-    gap: 64px;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 36px;
     align-items: start;
+    margin-top: 32px;
   }
-  .tagline {
-    margin: 12px 0 0;
-    font-size: 18px;
-    color: var(--muted);
-  }
-  .bio {
-    margin-top: 28px;
-    max-width: 640px;
+  .intro :global(.portrait) {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
   }
   .bio p {
     margin: 0 0 16px;
-    color: var(--text-2);
-    font-size: 16.5px;
-    line-height: 1.75;
-  }
-  .socials {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 28px;
-  }
-  .pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    height: 36px;
-    padding: 0 14px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--surface);
-    color: var(--text-2);
-    font-size: 14px;
-    font-weight: 500;
-    transition:
-      color 0.15s ease,
-      border-color 0.15s ease,
-      background-color 0.15s ease;
-  }
-  .pill:hover {
-    color: var(--text);
-    border-color: var(--border-strong);
-    background: var(--surface-2);
-  }
-  .portrait {
-    margin-top: 8px;
-  }
-  .portrait :global(img) {
-    width: 100%;
-    aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: 16px;
-    border: 1px solid var(--border);
-    filter: brightness(0.88) saturate(0.92);
-  }
-
-  .interests {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .interests .chip {
-    height: 30px;
-    padding: 0 12px;
-    font-size: 13.5px;
-    border-radius: 8px;
-  }
-
-  .timeline {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-top: 1px solid var(--border);
-  }
-  .timeline li {
-    display: grid;
-    grid-template-columns: 180px minmax(0, 1fr);
-    gap: 24px;
-    padding: 22px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .when {
-    font-size: 14px;
-    color: var(--muted);
-    padding-top: 2px;
-    font-variant-numeric: tabular-nums;
-  }
-  .what h3 {
-    margin: 0;
     font-size: 17px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .what h3 a:hover {
-    color: var(--accent);
-  }
-  .role {
-    margin: 2px 0 0;
-    color: var(--text-2);
-    font-size: 15px;
-  }
-  .summary {
-    margin: 8px 0 0;
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.65;
-  }
-
-  .project-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-  .project {
-    display: flex;
-    flex-direction: column;
-    padding: 20px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
-    transition:
-      border-color 0.15s ease,
-      background-color 0.15s ease;
-  }
-  .project:hover {
-    border-color: var(--border-strong);
-    background: #222222;
-  }
-  .project-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    color: var(--faint);
-  }
-  .project:hover .project-top {
+    line-height: 1.7;
     color: var(--text-2);
   }
-  .project h3 {
-    margin: 0;
-    font-size: 17px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--text);
+  .bio p:first-child {
+    margin-top: -5px;
   }
-  .project p {
-    margin: 8px 0 16px;
-    color: var(--text-2);
-    font-size: 15px;
-    line-height: 1.6;
-    flex: 1;
+  .bio p:last-child {
+    margin-bottom: 0;
   }
-  .project-tags {
+  .links {
     display: flex;
-    gap: 6px;
     flex-wrap: wrap;
-  }
-
-  .writing {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+    gap: 28px;
+    margin-top: 44px;
+    padding-top: 24px;
     border-top: 1px solid var(--border);
-  }
-  .writing a {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 24px;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .w-title {
-    font-weight: 500;
-    font-size: 16px;
-    transition: color 0.15s ease;
-  }
-  .writing a:hover .w-title {
-    color: var(--accent);
-  }
-  .chip-draft {
-    margin-left: 8px;
-    vertical-align: 2px;
-    background: rgba(234, 179, 8, 0.14);
-    color: #facc15;
-  }
-  .writing time {
-    flex-shrink: 0;
-    font-size: 14px;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-  }
-  .empty {
-    color: var(--muted);
+    font-size: 15px;
   }
 
-  @media (max-width: 860px) {
-    .hero {
+  @media (max-width: 640px) {
+    .intro {
       grid-template-columns: 1fr;
-      gap: 32px;
+      gap: 24px;
+      margin-top: 24px;
     }
-    .portrait {
-      order: -1;
-      width: 132px;
+    .intro :global(.portrait) {
+      width: 140px;
+      height: 140px;
+    }
+    .bio p:first-child {
       margin-top: 0;
     }
-    .portrait :global(img) {
-      border-radius: 999px;
-    }
-  }
-  @media (max-width: 640px) {
-    .timeline li {
-      grid-template-columns: 1fr;
-      gap: 6px;
-    }
-    .project-grid {
-      grid-template-columns: 1fr;
-    }
-    .writing a {
-      flex-direction: column;
-      gap: 4px;
+    .links {
+      gap: 22px;
+      margin-top: 32px;
     }
   }
 </style>

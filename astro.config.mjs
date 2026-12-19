@@ -12,7 +12,9 @@ export default defineConfig({
   integrations: [mdx(), sitemap()],
   markdown: {
     shikiConfig: {
-      theme: 'github-dark-default',
+      // Light colors are inlined; dark colors are applied via CSS when data-theme="dark".
+      themes: { light: 'github-light', dark: 'github-dark-default' },
+      defaultColor: 'light',
       wrap: false,
     },
   },

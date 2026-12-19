@@ -2,7 +2,6 @@
 import { render } from 'astro:content';
 import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import Icon from '../../components/Icon.astro';
 import { getPosts, formatDate, readingTime, type Post } from '../../lib/posts';
 import { site } from '../../data/site';
 
@@ -34,32 +33,42 @@ const jsonLd = {
 ---
 
 <Base title={title} description={description} type="article" image={ogImage} publishedTime={date} modifiedTime={updated} jsonLd={jsonLd}>
-  <div class:list={['layout', { 'has-toc': toc.length > 1 }]}>
-    <article>
-      <a class="back" href="/blog/"><Icon name="arrow-left" size={16} /> Back to Blog</a>
-      <header>
-        {
-          (draft || tags.length > 0) && (
-            <div class="chips">
-              {draft && <span class="chip chip-draft">Draft</span>}
-              {tags.map((t) => (
-                <span class="chip">{t}</span>
+  <div class="wrap layout">
+    <aside class="side">
+      <a class="back" href="/blog/">‹ Back to Blog</a>
+      {
+        toc.length > 1 && (
+          <nav class="toc" aria-label="On this page">
+            <p class="toc-title">On this page</p>
+            <ol>
+              {toc.map((h) => (
+                <li class={`d${h.depth}`}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
               ))}
-            </div>
-          )
-        }
+            </ol>
+          </nav>
+        )
+      }
+    </aside>
+
+    <article>
+      <header>
         <h1>{title}</h1>
+        <p class="byline">{site.name}</p>
         <p class="meta">
-          <span>{site.name}</span>
-          <span aria-hidden="true">·</span>
           <time datetime={date.toISOString()}>{formatDate(date)}</time>
           <span aria-hidden="true">·</span>
           <span>{readingTime(post.body)}</span>
+          {updated && <span>· Updated {formatDate(updated)}</span>}
           {
-            updated && (
+            (draft || tags.length > 0) && (
               <>
                 <span aria-hidden="true">·</span>
-                <span>Updated {formatDate(updated)}</span>
+                <span class="meta-tags">
+                  {draft && 'Draft · '}
+                  {tags.join(' · ')}
+                </span>
               </>
             )
           }
@@ -70,33 +79,18 @@ const jsonLd = {
         <Content />
       </div>
     </article>
-
-    {
-      toc.length > 1 && (
-        <aside class="toc" aria-label="On this page">
-          <p class="toc-title">On this page</p>
-          <ol>
-            {toc.map((h) => (
-              <li class={`d${h.depth}`}>
-                <a href={`#${h.slug}`}>{h.text}</a>
-              </li>
-            ))}
-          </ol>
-        </aside>
-      )
-    }
   </div>
 </Base>
 
 <script>
-  // Highlight the section currently in view in the table of contents.
+  // Mark the section currently in view in the table of contents.
   const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc a'));
   const targets = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean) as HTMLElement[];
   if (targets.length) {
     const setActive = () => {
       let current = targets[0];
-      for (const t of targets) if (t.getBoundingClientRect().top < 120) current = t;
-      for (const a of links) a.classList.toggle('active', a.hash === `#${encodeURIComponent(current.id)}` || a.hash === `#${current.id}`);
+      for (const t of targets) if (t.getBoundingClientRect().top < 140) current = t;
+      for (const a of links) a.classList.toggle('active', decodeURIComponent(a.hash.slice(1)) === current.id);
     };
     setActive();
     window.addEventListener('scroll', setActive, { passive: true });
@@ -105,235 +99,119 @@ const jsonLd = {
 
 <style>
   .layout {
-    max-width: 720px;
-    margin: 0 auto;
-  }
-  .layout.has-toc {
-    max-width: none;
     display: grid;
-    grid-template-columns: minmax(0, 720px) 220px;
-    justify-content: space-between;
-    gap: 56px;
+    grid-template-columns: 260px minmax(0, 748px);
+    justify-content: center;
+    gap: 72px;
+  }
+  .side {
+    position: sticky;
+    top: calc(var(--header-h) + 40px);
+    align-self: start;
+    max-height: calc(100vh - var(--header-h) - 64px);
+    overflow-y: auto;
+    padding-top: 4px;
   }
   .back {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 14px;
+    font-size: 13px;
     color: var(--muted);
-    transition: color 0.15s ease;
+    transition: color 0.12s ease;
   }
   .back:hover {
     color: var(--text);
   }
-  header {
-    margin-top: 28px;
-    padding-bottom: 28px;
-    border-bottom: 1px solid var(--border);
-  }
-  .chips {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-bottom: 14px;
-  }
-  .chip-draft {
-    background: rgba(234, 179, 8, 0.14);
-    color: #facc15;
-  }
-  h1 {
-    margin: 0;
-    font-size: 38px;
-    line-height: 1.2;
-    font-weight: 700;
-    letter-spacing: -0.025em;
-  }
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 16px 0 0;
-    font-size: 14px;
-    color: var(--muted);
-  }
-  .cover {
-    width: 100%;
-    margin-top: 32px;
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-  }
-
   .toc {
-    position: sticky;
-    top: 96px;
-    align-self: start;
-    margin-top: 72px;
-    max-height: calc(100vh - 120px);
-    overflow: auto;
+    margin-top: 40px;
   }
   .toc-title {
-    margin: 0 0 12px;
-    font-size: 12px;
-    font-weight: 600;
+    margin: 0 0 14px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--faint);
+    color: var(--muted);
   }
   .toc ol {
     list-style: none;
     margin: 0;
     padding: 0;
-    border-left: 1px solid var(--border);
   }
-  .toc li a {
+  .toc li {
+    margin: 0 0 10px;
+  }
+  .toc a {
+    position: relative;
     display: block;
-    margin-left: -1px;
-    padding: 5px 0 5px 14px;
-    border-left: 1px solid transparent;
-    font-size: 13.5px;
+    padding-left: 18px;
+    font-size: 13px;
     line-height: 1.45;
     color: var(--muted);
-    transition:
-      color 0.15s ease,
-      border-color 0.15s ease;
+    transition: color 0.12s ease;
   }
   .toc li.d3 a {
-    padding-left: 26px;
+    padding-left: 32px;
   }
-  .toc li a:hover {
+  .toc a:hover {
     color: var(--text);
   }
-  .toc li a.active {
+  .toc a.active {
     color: var(--text);
-    border-left-color: var(--accent);
+  }
+  .toc a.active::before {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 0.6em;
+    width: 5px;
+    height: 5px;
+    background: var(--accent);
   }
 
-  /* Article body */
-  .prose {
-    margin-top: 32px;
-    font-size: 17px;
-    line-height: 1.78;
+  header {
+    padding-bottom: 28px;
+    margin-bottom: 36px;
+    border-bottom: 1px solid var(--border);
+  }
+  h1 {
+    margin: 0;
+    font-size: 34px;
+    line-height: 1.18;
+    font-weight: 600;
+    letter-spacing: -0.021em;
+    color: var(--text);
+  }
+  .byline {
+    margin: 18px 0 0;
+    font-size: 14px;
     color: var(--text-2);
   }
-  .prose :global(> :first-child) {
-    margin-top: 0;
-  }
-  .prose :global(p),
-  .prose :global(ul),
-  .prose :global(ol),
-  .prose :global(blockquote),
-  .prose :global(table),
-  .prose :global(pre),
-  .prose :global(figure) {
-    margin: 0 0 22px;
-  }
-  .prose :global(h2) {
-    margin: 48px 0 14px;
-    font-size: 25px;
-    line-height: 1.3;
-    font-weight: 650;
-    letter-spacing: -0.018em;
-    color: var(--text);
-  }
-  .prose :global(h3) {
-    margin: 36px 0 10px;
-    font-size: 20px;
-    line-height: 1.35;
-    font-weight: 600;
-    letter-spacing: -0.012em;
-    color: var(--text);
-  }
-  .prose :global(strong) {
-    color: var(--text);
-    font-weight: 600;
-  }
-  .prose :global(a) {
-    color: var(--accent);
-    text-decoration: underline;
-    text-decoration-color: rgba(106, 165, 255, 0.35);
-    text-underline-offset: 3px;
-  }
-  .prose :global(a:hover) {
-    text-decoration-color: var(--accent);
-  }
-  .prose :global(ul),
-  .prose :global(ol) {
-    padding-left: 1.4em;
-  }
-  .prose :global(li) {
-    margin: 6px 0;
-  }
-  .prose :global(li::marker) {
-    color: var(--faint);
-  }
-  .prose :global(blockquote) {
-    padding: 2px 0 2px 18px;
-    border-left: 3px solid var(--border-strong);
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+    margin: 4px 0 0;
+    font-size: 13px;
     color: var(--muted);
   }
-  .prose :global(hr) {
-    border: 0;
-    border-top: 1px solid var(--border);
-    margin: 40px 0;
+  .meta .meta-tags {
+    font-size: 11px;
   }
-  .prose :global(img) {
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-    margin: 0 auto;
-  }
-  .prose :global(figcaption) {
-    margin-top: 10px;
-    text-align: center;
-    font-size: 14px;
-    color: var(--muted);
-  }
-  .prose :global(code) {
-    font-family: var(--mono);
-    font-size: 0.86em;
-  }
-  .prose :global(:not(pre) > code) {
-    padding: 2px 6px;
-    border-radius: 6px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    color: var(--text);
-  }
-  .prose :global(pre) {
-    padding: 16px 18px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-    background: #141414 !important;
-    overflow-x: auto;
-    font-size: 14.5px;
-    line-height: 1.65;
-  }
-  .prose :global(pre code) {
-    font-size: inherit;
-  }
-  .prose :global(table) {
+  .cover {
     width: 100%;
-    border-collapse: collapse;
-    font-size: 15px;
-    display: block;
-    overflow-x: auto;
-  }
-  .prose :global(th),
-  .prose :global(td) {
-    padding: 10px 14px;
-    border-bottom: 1px solid var(--border);
-    text-align: left;
-  }
-  .prose :global(th) {
-    color: var(--text);
-    font-weight: 600;
-    border-bottom-color: var(--border-strong);
+    margin-bottom: 36px;
+    border: 1px solid var(--border);
   }
 
-  @media (max-width: 1020px) {
-    .layout.has-toc {
-      display: block;
-      max-width: 720px;
-      margin: 0 auto;
+  @media (max-width: 1100px) {
+    .layout {
+      grid-template-columns: minmax(0, 748px);
+      gap: 0;
+    }
+    .side {
+      position: static;
+      max-height: none;
+      margin-bottom: 28px;
     }
     .toc {
       display: none;
@@ -341,10 +219,7 @@ const jsonLd = {
   }
   @media (max-width: 640px) {
     h1 {
-      font-size: 30px;
-    }
-    .prose {
-      font-size: 16.5px;
+      font-size: 28px;
     }
   }
 </style>

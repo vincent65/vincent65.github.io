@@ -19,10 +19,13 @@ npm run build    # production build into dist/
 | What | File |
 | --- | --- |
 | Bio text | `src/pages/index.astro` |
-| Name, links, experience, projects, interests | `src/data/site.ts` |
+| Name, links, projects, reading list | `src/data/site.ts` |
 | Photo | `src/assets/vincent.jpg` (social preview image: `public/og.jpg`) |
 | Blog posts | `src/content/blog/*.md` or `*.mdx` |
-| Colors and fonts | `src/styles/global.css` |
+| Colors (light and dark) and fonts | `src/styles/global.css` |
+
+The site defaults to light mode.
+The toggle in the header switches to dark and remembers the choice.
 
 ## Writing a post
 

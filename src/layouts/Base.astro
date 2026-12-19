@@ -12,9 +12,12 @@ interface Props {
   publishedTime?: Date;
   modifiedTime?: Date;
   jsonLd?: Record<string, unknown>;
+  footer?: boolean;
+  /** Match the footer to the page's column width. */
+  narrow?: boolean;
 }
 
-const { title, description = site.description, image = '/og.jpg', type = 'website', publishedTime, modifiedTime, jsonLd } = Astro.props;
+const { title, description = site.description, image = '/og.jpg', type = 'website', publishedTime, modifiedTime, jsonLd, footer = true, narrow = false } = Astro.props;
 
 const fullTitle = title ? `${title} | ${site.name}` : site.title;
 const path = Astro.url.pathname.endsWith('/') || Astro.url.pathname.includes('.') ? Astro.url.pathname : `${Astro.url.pathname}/`;
@@ -23,10 +26,16 @@ const imageUrl = new URL(image, Astro.site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Apply the saved theme before first paint. Light is the default.
+      try {
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch (e) {}
+    </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
@@ -34,7 +43,6 @@ const imageUrl = new URL(image, Astro.site);
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title={`${site.name} - Blog`} href="/rss.xml" />
-    <meta name="theme-color" content="#181818" />
     <meta name="generator" content={Astro.generator} />
 
     <meta property="og:type" content={type} />
@@ -54,27 +62,20 @@ const imageUrl = new URL(image, Astro.site);
   </head>
   <body>
     <Header />
-    <main class="container">
+    <main>
       <slot />
     </main>
-    <Footer />
-    <script>
-      const root = document.documentElement;
-      const onScroll = () => root.classList.toggle('scrolled', window.scrollY > 4);
-      onScroll();
-      window.addEventListener('scroll', onScroll, { passive: true });
-    </script>
+    {footer && <Footer narrow={narrow} />}
   </body>
 </html>
 
 <style>
   main {
-    padding-top: 56px;
-    min-height: calc(100vh - 64px - 200px);
+    padding-top: 64px;
   }
   @media (max-width: 640px) {
     main {
-      padding-top: 36px;
+      padding-top: 40px;
     }
   }
 </style>
