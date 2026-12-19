@@ -7,15 +7,15 @@ export const site = {
   title: 'Vincent Yip',
   // Meta description: ~150 characters, written for a human skimming Google results.
   description:
-    'Vincent Yip is a computer science student at Stanford working on machine learning systems: GPU kernels, LLM inference, and tools for AI agents.',
-  email: 'yipvincent52@gmail.com',
+    'Vincent Yip studies computer science at Stanford. Interested in machine learning systems, recursive self-improvement, automated kernel generation, and RL.',
+  email: 'vyip23@stanford.edu',
 };
 
 // Shown under the bio on the home page and in the footer.
 export const links = [
   { label: 'GitHub', href: 'https://github.com/vincent65' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/yipvincent52/' },
-  { label: 'Email', href: 'mailto:yipvincent52@gmail.com' },
+  { label: 'Email', href: `mailto:${site.email}` },
   // { label: 'Twitter/X', href: 'https://x.com/your-handle' },
   // { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=...' },
 ];
