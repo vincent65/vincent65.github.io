@@ -10,9 +10,14 @@ const jsonLd = {
   name: site.name,
   url: Astro.site?.href,
   image: new URL('/og.jpg', Astro.site).href,
-  jobTitle: 'Computer Science Student',
+  jobTitle: 'Member of Technical Staff',
+  worksFor: { '@type': 'Organization', name: 'Gimlet Labs', url: 'https://gimletlabs.ai' },
   description: site.description,
   affiliation: { '@type': 'CollegeOrUniversity', name: 'Stanford University' },
+  alumniOf: [
+    { '@type': 'Organization', name: 'Google' },
+    { '@type': 'Organization', name: 'Databricks' },
+  ],
   email: `mailto:${site.email}`,
   sameAs: links.filter((l) => l.href.startsWith('http')).map((l) => l.href),
 };
@@ -25,18 +30,12 @@ const jsonLd = {
     <div class="intro">
       <Image class="portrait" src={portrait} alt="Vincent Yip" width={480} quality={85} loading="eager" fetchpriority="high" />
 
+      <!-- Keep each paragraph on one line: Astro drops line breaks next to links, gluing words together. -->
       <div class="bio">
-        <p>
-          I study computer science at <a class="link" href="https://cs.stanford.edu" target="_blank" rel="noopener">Stanford</a>. I'm broadly interested in
-          machine learning systems, recursive self-improvement, automated kernel generation, and reinforcement learning.
-        </p>
-        <p>
-          I occasionally write on my <a class="link" href="/blog/">blog</a>, and you can see what
-          I'm <a class="link" href="/reading/">reading</a>.
-        </p>
-        <p>
-          Feel free to reach out at <a class="link" href={`mailto:${site.email}`}>{site.email}</a>.
-        </p>
+        <p>I study computer science at <a class="link" href="https://cs.stanford.edu" target="_blank" rel="noopener">Stanford</a>. I'm broadly interested in machine learning systems, recursive self-improvement, automated kernel generation, and reinforcement learning.</p>
+        <p>I'm currently a Member of Technical Staff at <a class="link" href="https://gimletlabs.ai" target="_blank" rel="noopener">Gimlet Labs</a> and an incoming SWE intern at <a class="link" href="https://www.hudsonrivertrading.com" target="_blank" rel="noopener">Hudson River Trading</a>. I previously interned as a SWE at <a class="link" href="https://about.google" target="_blank" rel="noopener">Google</a> and <a class="link" href="https://www.databricks.com" target="_blank" rel="noopener">Databricks</a>.</p>
+        <p>I occasionally write on my <a class="link" href="/blog/">blog</a>, and you can see what I'm <a class="link" href="/reading/">reading</a>.</p>
+        <p>Feel free to reach out at <a class="link" href={`mailto:${site.email}`}>{site.email}</a>.</p>
       </div>
     </div>
 
