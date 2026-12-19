@@ -34,6 +34,12 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    name: 'Latent Encoding of Epistasis in Protein Language Models',
+    subtitle: 'Separating epistasis from additive mutation effects to design combinatorial protein variants',
+    bullets: ['ICML 2026 GenBio Workshop (Poster)', 'With Kyle Roh and Sunghoon Rho'],
+    href: 'https://openreview.net/forum?id=Dc3xP3f3Fb',
+  },
+  {
     name: 'MoE Forward Pass in CUDA',
     subtitle: 'A from-scratch mixture-of-experts layer on a single GPU',
     bullets: ['Fused gating, sorted-coalesced token dispatch, and batched expert GEMMs'],
