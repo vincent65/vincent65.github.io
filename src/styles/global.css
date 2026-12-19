@@ -46,8 +46,7 @@
 :root {
   --serif: 'Lora Variable', Lora, Georgia, 'Times New Roman', serif;
   --mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --wide: 1080px;
-  --narrow: 720px;
+  --column: 720px;
   --gutter: 32px;
   --header-h: 56px;
 }
@@ -109,13 +108,9 @@ a {
 
 .wrap {
   width: 100%;
-  max-width: calc(var(--wide) + 2 * var(--gutter));
+  max-width: calc(var(--column) + 2 * var(--gutter));
   margin: 0 auto;
   padding: 0 var(--gutter);
-}
-
-.wrap-narrow {
-  max-width: calc(var(--narrow) + 2 * var(--gutter));
 }
 
 /* Shared type */

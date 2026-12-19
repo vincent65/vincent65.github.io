@@ -35,6 +35,7 @@ const jsonLd = {
 <Base title={title} description={description} type="article" image={ogImage} publishedTime={date} modifiedTime={updated} jsonLd={jsonLd}>
   <div class="wrap layout">
     <aside class="side">
+      <div class="side-inner">
       <a class="back" href="/blog/">‹ Back to Blog</a>
       {
         toc.length > 1 && (
@@ -50,6 +51,7 @@ const jsonLd = {
           </nav>
         )
       }
+      </div>
     </aside>
 
     <article>
@@ -98,19 +100,26 @@ const jsonLd = {
 </script>
 
 <style>
+  /*
+    The article shares the same column as the header and every other page.
+    On wide screens the back link and table of contents sit in the left margin.
+  */
   .layout {
-    display: grid;
-    grid-template-columns: 260px minmax(0, 748px);
-    justify-content: center;
-    gap: 72px;
+    position: relative;
   }
   .side {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: calc(100% + 16px);
+    width: 220px;
+  }
+  .side-inner {
     position: sticky;
     top: calc(var(--header-h) + 40px);
-    align-self: start;
     max-height: calc(100vh - var(--header-h) - 64px);
     overflow-y: auto;
-    padding-top: 4px;
+    padding-top: 10px;
   }
   .back {
     font-size: 14px;
@@ -202,15 +211,16 @@ const jsonLd = {
     border: 1px solid var(--border);
   }
 
-  @media (max-width: 1100px) {
-    .layout {
-      grid-template-columns: minmax(0, 748px);
-      gap: 0;
-    }
+  @media (max-width: 1299px) {
     .side {
       position: static;
-      max-height: none;
+      width: auto;
       margin-bottom: 28px;
+    }
+    .side-inner {
+      position: static;
+      max-height: none;
+      padding-top: 0;
     }
     .toc {
       display: none;

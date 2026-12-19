@@ -22,57 +22,43 @@ export const links = [
 
 export type Project = {
   name: string;
-  blurb: string;
-  tags: string[];
+  /** One-line description shown under the name. */
+  subtitle: string;
+  /** Optional short bullets: venues, results, collaborators. */
+  bullets?: string[];
+  /** The whole card links here. */
   href: string;
-  note?: string;
+  /** Optional square thumbnail, e.g. `import nccl from '../assets/projects/nccl.png'`. */
+  image?: ImageMetadata;
 };
 
 export const projects: Project[] = [
   {
-    name: 'Blueprint',
-    blurb:
-      'A local planning whiteboard for Claude Code. Sketch a plan, let Claude propose shapes, then turn it into a spec and parallel agent runs, one git worktree per task.',
-    tags: ['TypeScript', 'Agents'],
-    href: 'https://github.com/vincent65/cursor-whiteboard',
-    note: 'CS 146S',
-  },
-  {
-    name: 'MoE forward pass in CUDA',
-    blurb:
-      'From-scratch mixture-of-experts forward pass: fused router and top-k, sorted-coalesced dispatch, batched expert GEMMs, and combine, benchmarked against a CPU reference.',
-    tags: ['CUDA', 'C++'],
+    name: 'MoE Forward Pass in CUDA',
+    subtitle: 'A from-scratch mixture-of-experts layer on a single GPU',
+    bullets: ['Fused gating, sorted-coalesced token dispatch, and batched expert GEMMs'],
     href: 'https://github.com/vincent65/CME-213-Milestone-3',
-    note: 'CME 213',
   },
   {
     name: 'PRLeeMPT',
-    blurb:
-      'Offline RL (CQL, IQL) for choosing which request to preempt when an LLM serving engine runs out of KV-cache, compared against scheduler heuristics.',
-    tags: ['RL', 'LLM serving'],
+    subtitle: 'Offline reinforcement learning for request preemption in LLM serving',
+    bullets: ['Learns which request to evict when the KV-cache fills up, using CQL and IQL'],
     href: 'https://github.com/vincent65/PRLeeMPT',
-    note: 'CS 224R',
   },
   {
     name: 'Learning to Flow by Flowing to Learn',
-    blurb:
-      'Function-conditioned vector fields in CLIP space that organize embeddings by attribute, for controllable image editing. With Kyle Roh.',
-    tags: ['Generative models', 'PyTorch'],
+    subtitle: 'Function-aware flow fields in CLIP embedding space',
+    bullets: ['With Kyle Roh'],
     href: 'https://github.com/vincent65/learning-to-flow',
-    note: 'CS 229',
   },
   {
-    name: 'Confusion-set retrieval for brain-to-text',
-    blurb:
-      'Confusion-aware reranking and retrieval on top of a speech-BCI decoding pipeline, constraining an LLM to fix likely phoneme confusions.',
-    tags: ['BCI', 'NLP'],
+    name: 'Confusion-Set Retrieval for Brain-to-Text',
+    subtitle: 'LLM-constrained decoding for speech brain-computer interfaces',
     href: 'https://github.com/vincent65/BCI-RAG',
   },
   {
     name: 'IK Config Editor',
-    blurb:
-      'Interactive 3D tool for mapping body correspondences between human and robot skeletons, exporting IK configs for GMR motion retargeting.',
-    tags: ['Robotics', 'Python'],
+    subtitle: 'A visual tool for retargeting human motion onto humanoid robots',
     href: 'https://github.com/vincent65/ik_config_editor',
   },
 ];

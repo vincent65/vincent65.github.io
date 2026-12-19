@@ -13,11 +13,9 @@ interface Props {
   modifiedTime?: Date;
   jsonLd?: Record<string, unknown>;
   footer?: boolean;
-  /** Match the footer to the page's column width. */
-  narrow?: boolean;
 }
 
-const { title, description = site.description, image = '/og.jpg', type = 'website', publishedTime, modifiedTime, jsonLd, footer = true, narrow = false } = Astro.props;
+const { title, description = site.description, image = '/og.jpg', type = 'website', publishedTime, modifiedTime, jsonLd, footer = true } = Astro.props;
 
 const fullTitle = title ? `${title} | ${site.name}` : site.title;
 const path = Astro.url.pathname.endsWith('/') || Astro.url.pathname.includes('.') ? Astro.url.pathname : `${Astro.url.pathname}/`;
@@ -61,11 +59,11 @@ const imageUrl = new URL(image, Astro.site);
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
-    <Header narrow={narrow} />
+    <Header />
     <main>
       <slot />
     </main>
-    {footer && <Footer narrow={narrow} />}
+    {footer && <Footer />}
   </body>
 </html>
 

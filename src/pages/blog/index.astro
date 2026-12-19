@@ -8,18 +8,19 @@ const posts = await getPosts();
 const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort((a, b) => a.localeCompare(b));
 ---
 
-<Base narrow title="Blog" description="Notes and essays by Vincent Yip on machine learning systems, GPU kernels, LLM inference, and whatever else I'm learning.">
-  <div class="wrap wrap-narrow">
+<Base title="Blog" description="Notes and essays by Vincent Yip on machine learning systems, GPU kernels, LLM inference, and whatever else I'm learning.">
+  <div class="wrap">
     <div class="head">
-      <div>
-        <h1 class="page-title">Blog</h1>
-        <p class="page-lede">Notes on ML systems, research, and things I'm learning.</p>
-      </div>
-      <label class="search">
-        <Icon name="search" size={15} />
-        <span class="sr-only">Search posts</span>
-        <input id="post-search" type="search" placeholder="Search posts" autocomplete="off" />
-      </label>
+      <h1 class="page-title">Blog</h1>
+      {
+        posts.length > 1 && (
+          <label class="search">
+            <Icon name="search" size={15} />
+            <span class="sr-only">Search posts</span>
+            <input id="post-search" type="search" placeholder="Search posts" autocomplete="off" />
+          </label>
+        )
+      }
     </div>
 
     {
@@ -37,10 +38,20 @@ const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort((a, b) => a.lo
       )
     }
 
-    <ul class="list" id="post-list">
-      {posts.map((post) => <PostCard post={post} />)}
-    </ul>
-    <p class="empty" id="post-empty" hidden={posts.length > 0}>No posts match.</p>
+    {
+      posts.length === 0 ? (
+        <p class="empty">No posts yet.</p>
+      ) : (
+        <>
+          <ul class="list" id="post-list">
+            {posts.map((post) => <PostCard post={post} />)}
+          </ul>
+          <p class="empty" id="post-empty" hidden>
+            No posts match.
+          </p>
+        </>
+      )
+    }
   </div>
 </Base>
 
@@ -77,7 +88,7 @@ const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort((a, b) => a.lo
 <style>
   .head {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
     gap: 32px;
   }
@@ -157,7 +168,8 @@ const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort((a, b) => a.lo
   }
   .empty {
     color: var(--muted);
-    margin-top: 24px;
+    font-style: italic;
+    margin: 28px 0 0;
   }
   @media (max-width: 640px) {
     .head {

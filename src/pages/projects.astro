@@ -1,27 +1,31 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { projects } from '../data/site';
 ---
 
-<Base narrow title="Projects" description="Projects by Vincent Yip: GPU kernels, LLM serving, reinforcement learning, brain-computer interfaces, robotics, and developer tools.">
-  <div class="wrap wrap-narrow">
+<Base title="Projects" description="Projects by Vincent Yip: GPU kernels, LLM serving, reinforcement learning, brain-computer interfaces, and robotics.">
+  <div class="wrap">
     <h1 class="page-title">Projects</h1>
-    <p class="page-lede">
-      Things I've built, mostly for research and coursework. More on <a class="link" href="https://github.com/vincent65" target="_blank" rel="noopener">GitHub</a>.
-    </p>
 
     <ul class="list">
       {
         projects.map((p) => (
           <li>
-            <p class="meta-tags">{[p.note, ...p.tags].filter(Boolean).join(' · ')}</p>
-            <h2>
-              <a class="link" href={p.href} target="_blank" rel="noopener">
-                {p.name}
-              </a>
-            </h2>
-            <p class="blurb">{p.blurb}</p>
-            <p class="repo">{p.href.replace('https://github.com/', 'github.com/')}</p>
+            <a class:list={['card', { 'has-image': p.image }]} href={p.href} target="_blank" rel="noopener">
+              {p.image && <Image class="thumb" src={p.image} alt="" width={232} height={232} />}
+              <div>
+                <h2>{p.name}</h2>
+                <p class="subtitle">{p.subtitle}</p>
+                {p.bullets && p.bullets.length > 0 && (
+                  <ul class="bullets">
+                    {p.bullets.map((b) => (
+                      <li>{b}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </a>
           </li>
         ))
       }
@@ -32,33 +36,75 @@ import { projects } from '../data/site';
 <style>
   .list {
     list-style: none;
-    margin: 36px 0 0;
+    margin: 32px 0 0;
     padding: 0;
-    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
   }
-  li {
-    padding: 26px 0;
-    border-bottom: 1px solid var(--border);
+  .card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px 26px;
+    border: 1px solid var(--border);
+    transition: border-color 0.12s ease;
   }
-  .meta-tags {
-    margin: 0 0 8px;
+  .card.has-image {
+    grid-template-columns: 116px 1fr;
+  }
+  .card:hover {
+    border-color: var(--border-strong);
+  }
+  .card :global(.thumb) {
+    width: 116px;
+    height: 116px;
+    object-fit: cover;
   }
   h2 {
     margin: 0;
-    font-size: 21px;
-    line-height: 1.35;
+    font-size: 22px;
+    line-height: 1.3;
     font-weight: 500;
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color 0.12s ease;
   }
-  .blurb {
-    margin: 6px 0 0;
-    font-size: 16px;
-    line-height: 1.65;
+  .card:hover h2 {
+    text-decoration-color: var(--underline);
+  }
+  .subtitle {
+    margin: 8px 0 0;
+    font-size: 17px;
+    line-height: 1.55;
     color: var(--text-2);
   }
-  .repo {
+  .bullets {
+    list-style: disc;
     margin: 10px 0 0;
-    font-family: var(--mono);
-    font-size: 12px;
+    padding-left: 1.2em;
+    font-size: 15.5px;
+    line-height: 1.6;
     color: var(--muted);
+  }
+  .bullets li::marker {
+    color: var(--faint);
+  }
+
+  @media (max-width: 640px) {
+    .card {
+      padding: 20px;
+    }
+    .card.has-image {
+      grid-template-columns: 72px 1fr;
+      gap: 16px;
+    }
+    .card :global(.thumb) {
+      width: 72px;
+      height: 72px;
+    }
   }
 </style>

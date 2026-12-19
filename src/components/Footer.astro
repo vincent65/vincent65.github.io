@@ -1,14 +1,10 @@
 ---
 import { site, links } from '../data/site';
-interface Props {
-  narrow?: boolean;
-}
-const { narrow = false } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <div class:list={['wrap row', { 'wrap-narrow': narrow }]}>
+  <div class="wrap row">
     <p>&copy; {year} {site.name}</p>
     <div class="links">
       {
