@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { projects } from '../data/site';
+---
+
+<Base title="Projects" description="Projects by Vincent Yip: GPU kernels, LLM serving, reinforcement learning, brain-computer interfaces, robotics, and developer tools.">
+  <h1 class="page-title">Projects</h1>
+  <p class="page-lede">
+    Things I've built, mostly for research and coursework. More on <a class="inline-link" href="https://github.com/vincent65" target="_blank" rel="noopener">GitHub</a>.
+  </p>
+
+  <ul class="list">
+    {
+      projects.map((p) => (
+        <li>
+          <a href={p.href} target="_blank" rel="noopener">
+            <div class="row">
+              <h2>{p.name}</h2>
+              <span class="repo">
+                {p.href.replace('https://github.com/', '')}
+                <Icon name="arrow-up-right" size={14} />
+              </span>
+            </div>
+            <p>{p.blurb}</p>
+            <div class="tags">
+              {p.note && <span class="chip">{p.note}</span>}
+              {p.tags.map((t) => (
+                <span class="chip chip-muted">{t}</span>
+              ))}
+            </div>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<style>
+  .list {
+    list-style: none;
+    margin: 36px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .list a {
+    display: block;
+    padding: 22px 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease;
+  }
+  .list a:hover {
+    border-color: var(--border-strong);
+    background: #222222;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+  }
+  h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+  }
+  .repo {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--faint);
+    transition: color 0.15s ease;
+  }
+  .list a:hover .repo {
+    color: var(--text-2);
+  }
+  p {
+    margin: 8px 0 16px;
+    color: var(--text-2);
+    font-size: 15.5px;
+    line-height: 1.65;
+    max-width: 760px;
+  }
+  .tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 640px) {
+    .row {
+      flex-direction: column;
+      gap: 4px;
+    }
+  }
+</style>

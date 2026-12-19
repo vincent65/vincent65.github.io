@@ -1,0 +1,56 @@
+---
+import Icon from './Icon.astro';
+import { site, socials } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container row">
+    <p>&copy; {year} {site.name}</p>
+    <div class="links">
+      {
+        socials.map((s) => (
+          <a href={s.href} {...(s.href.startsWith('http') ? { rel: 'me noopener', target: '_blank' } : {})}>
+            {s.label}
+          </a>
+        ))
+      }
+      <a href="/rss.xml" class="rss"><Icon name="rss" size={14} /> RSS</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 112px;
+    border-top: 1px solid var(--border);
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-top: 28px;
+    padding-bottom: 40px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  p {
+    margin: 0;
+  }
+  .links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.15s ease;
+  }
+  .links a:hover {
+    color: var(--text);
+  }
+</style>

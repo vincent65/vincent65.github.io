@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found">
+  <div class="wrap">
+    <p class="code">404</p>
+    <h1 class="page-title">Page not found</h1>
+    <p class="page-lede">That page doesn't exist. Try the <a class="inline-link" href="/">home page</a> or the <a class="inline-link" href="/blog">blog</a>.</p>
+  </div>
+</Base>
+
+<style>
+  .wrap {
+    padding: 64px 0;
+  }
+  .code {
+    margin: 0 0 8px;
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--faint);
+  }
+</style>
