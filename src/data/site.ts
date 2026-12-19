@@ -4,7 +4,7 @@
 export const site = {
   name: 'Vincent Yip',
   // Shown in <title> on the home page and in search results.
-  title: 'Vincent Yip',
+  title: 'Vincent Yip | Stanford',
   // Meta description: ~150 characters, written for a human skimming Google results.
   description:
     'Vincent Yip studies computer science at Stanford. Interested in machine learning systems, recursive self-improvement, automated kernel generation, and RL.',
