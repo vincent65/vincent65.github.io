@@ -23,7 +23,7 @@ const jsonLd = {
     <h1 class="page-title">Hi, I'm Vincent.</h1>
 
     <div class="intro">
-      <Image class="portrait" src={portrait} alt="Vincent Yip" width={440} height={440} quality={85} loading="eager" fetchpriority="high" />
+      <Image class="portrait" src={portrait} alt="Vincent Yip" width={480} quality={85} loading="eager" fetchpriority="high" />
 
       <!-- Bio: replace these paragraphs with your own. -->
       <div class="bio">
@@ -63,15 +63,15 @@ const jsonLd = {
   }
   .intro {
     display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-columns: 240px minmax(0, 1fr);
     gap: 36px;
     align-items: start;
     margin-top: 32px;
   }
+  /* Show the whole photo at its natural aspect ratio: no cropping. */
   .intro :global(.portrait) {
-    width: 220px;
-    height: 220px;
-    object-fit: cover;
+    width: 240px;
+    height: auto;
   }
   .bio p {
     margin: 0 0 16px;
@@ -102,8 +102,7 @@ const jsonLd = {
       margin-top: 24px;
     }
     .intro :global(.portrait) {
-      width: 140px;
-      height: 140px;
+      width: 160px;
     }
     .bio p:first-child {
       margin-top: 0;
