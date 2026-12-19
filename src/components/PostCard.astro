@@ -10,7 +10,7 @@ const { post } = Astro.props;
 const { title, description, date, tags, cover, coverAlt, draft } = post.data;
 ---
 
-<a href={`/blog/${post.id}`} class:list={['card', { 'has-cover': cover }]} data-tags={tags.join('|').toLowerCase()} data-search={`${title} ${description} ${tags.join(' ')}`.toLowerCase()}>
+<a href={`/blog/${post.id}/`} class:list={['card', { 'has-cover': cover }]} data-tags={tags.join('|').toLowerCase()} data-search={`${title} ${description} ${tags.join(' ')}`.toLowerCase()}>
   {
     cover && (
       <div class="cover">

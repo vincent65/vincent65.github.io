@@ -28,7 +28,7 @@ const jsonLd = {
   datePublished: date.toISOString(),
   dateModified: (updated ?? date).toISOString(),
   author: { '@type': 'Person', name: site.name, url: Astro.site?.href },
-  mainEntityOfPage: new URL(`/blog/${post.id}`, Astro.site).href,
+  mainEntityOfPage: new URL(`/blog/${post.id}/`, Astro.site).href,
   keywords: tags.join(', '),
 };
 ---
@@ -36,7 +36,7 @@ const jsonLd = {
 <Base title={title} description={description} type="article" image={ogImage} publishedTime={date} modifiedTime={updated} jsonLd={jsonLd}>
   <div class:list={['layout', { 'has-toc': toc.length > 1 }]}>
     <article>
-      <a class="back" href="/blog"><Icon name="arrow-left" size={16} /> Back to Blog</a>
+      <a class="back" href="/blog/"><Icon name="arrow-left" size={16} /> Back to Blog</a>
       <header>
         {
           (draft || tags.length > 0) && (

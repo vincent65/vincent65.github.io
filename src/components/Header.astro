@@ -4,12 +4,15 @@ import { site, socials } from '../data/site';
 
 const nav = [
   { label: 'About', href: '/' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'Projects', href: '/projects' },
+  { label: 'Blog', href: '/blog/' },
+  { label: 'Projects', href: '/projects/' },
 ];
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isActive = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
+const isActive = (href: string) => {
+  const h = href.replace(/\/$/, '') || '/';
+  return h === '/' ? path === '/' : path === h || path.startsWith(h + '/');
+};
 ---
 
 <header class="site-header">

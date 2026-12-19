@@ -100,7 +100,7 @@ const jsonLd = {
   <section class="section">
     <div class="section-head">
       <h2 class="section-title">Selected projects</h2>
-      <a class="section-link" href="/projects">All projects</a>
+      <a class="section-link" href="/projects/">All projects</a>
     </div>
     <div class="project-grid">
       {
@@ -126,7 +126,7 @@ const jsonLd = {
   <section class="section">
     <div class="section-head">
       <h2 class="section-title">Recent writing</h2>
-      <a class="section-link" href="/blog">All posts</a>
+      <a class="section-link" href="/blog/">All posts</a>
     </div>
     {
       recent.length === 0 ? (
@@ -135,7 +135,7 @@ const jsonLd = {
         <ul class="writing">
           {recent.map((post) => (
             <li>
-              <a href={`/blog/${post.id}`}>
+              <a href={`/blog/${post.id}/`}>
                 <span class="w-title">
                   {post.data.title}
                   {post.data.draft && <span class="chip chip-draft">Draft</span>}

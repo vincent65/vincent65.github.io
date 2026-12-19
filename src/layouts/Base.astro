@@ -17,7 +17,8 @@ interface Props {
 const { title, description = site.description, image = '/og.jpg', type = 'website', publishedTime, modifiedTime, jsonLd } = Astro.props;
 
 const fullTitle = title ? `${title} | ${site.name}` : site.title;
-const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site);
+const path = Astro.url.pathname.endsWith('/') || Astro.url.pathname.includes('.') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonical = new URL(path, Astro.site);
 const imageUrl = new URL(image, Astro.site);
 ---
 
