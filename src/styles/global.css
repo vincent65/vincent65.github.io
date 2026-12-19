@@ -1,25 +1,29 @@
-@import '@fontsource-variable/inter';
+@import '@fontsource-variable/lora';
+@import '@fontsource-variable/lora/wght-italic.css';
 @import '@fontsource-variable/jetbrains-mono';
 
 /*
-  Two themes. Light is the default (warm neutrals, modeled on the LMSYS blog).
+  Two themes. Light is the default (warm neutrals).
+  Type is Lora throughout, like huyenchip.com. Links are blue.
   Dark is a soft charcoal modeled on the Codex desktop app.
   Everything is square: no rounded corners anywhere.
 */
 :root,
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #ffffff;
-  --surface: #f7f6f3;
-  --border: #e7e5e0;
-  --border-strong: #d4d1ca;
-  --text: #141413;
+  --bg: #fdfdfd;
+  --surface: #f5f4f1;
+  --border: #e8e8e8;
+  --border-strong: #d4d2cc;
+  --text: #111111;
   --text-2: #2b2a27;
   --muted: #6e6c66;
   --faint: #9a978f;
-  --accent: #ea6a10;
-  --underline: rgba(234, 106, 16, 0.42);
-  --selection: rgba(234, 106, 16, 0.18);
+  --title: #424242;
+  --link: #2457d6;
+  --underline: rgba(36, 87, 214, 0.3);
+  --accent: #2457d6;
+  --selection: rgba(36, 87, 214, 0.14);
 }
 
 :root[data-theme='dark'] {
@@ -32,18 +36,20 @@
   --text-2: #cdcdcd;
   --muted: #929292;
   --faint: #6c6c6c;
-  --accent: #f28a3c;
-  --underline: rgba(242, 138, 60, 0.5);
-  --selection: rgba(242, 138, 60, 0.25);
+  --title: #e2e2e2;
+  --link: #82a8ff;
+  --underline: rgba(130, 168, 255, 0.4);
+  --accent: #82a8ff;
+  --selection: rgba(130, 168, 255, 0.25);
 }
 
 :root {
-  --sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: 'Lora Variable', Lora, Georgia, 'Times New Roman', serif;
   --mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --wide: 1080px;
   --narrow: 720px;
   --gutter: 32px;
-  --header-h: 64px;
+  --header-h: 56px;
 }
 
 *,
@@ -62,7 +68,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--sans);
+  font-family: var(--serif);
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -115,10 +121,10 @@ a {
 /* Shared type */
 .page-title {
   margin: 0;
-  font-size: 34px;
-  line-height: 1.18;
-  font-weight: 600;
-  letter-spacing: -0.021em;
+  font-size: 38px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.015em;
   color: var(--text);
 }
 
@@ -129,10 +135,10 @@ a {
   color: var(--muted);
 }
 
-/* Text links: dark text, thin accent underline (LMSYS style) */
+/* Text links: blue, with a faint underline that darkens on hover */
 .link,
 .prose a {
-  color: var(--text);
+  color: var(--link);
   text-decoration: underline;
   text-decoration-color: var(--underline);
   text-decoration-thickness: 1px;
@@ -146,18 +152,15 @@ a {
 }
 
 .meta-tags {
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--accent);
+  font-size: 13px;
+  font-style: italic;
+  color: var(--muted);
 }
 
 /* Article body, shared by blog posts */
 .prose {
-  font-size: 17px;
-  line-height: 1.7;
-  letter-spacing: -0.004em;
+  font-size: 18px;
+  line-height: 1.75;
   color: var(--text-2);
 }
 .prose > :first-child {
@@ -174,18 +177,17 @@ a {
 }
 .prose h2 {
   margin: 52px 0 14px;
-  font-size: 21.25px;
+  font-size: 25px;
   line-height: 1.3;
   font-weight: 600;
-  letter-spacing: -0.016em;
+  letter-spacing: -0.01em;
   color: var(--text);
 }
 .prose h3 {
   margin: 36px 0 10px;
-  font-size: 17.7px;
+  font-size: 20px;
   line-height: 1.4;
   font-weight: 600;
-  letter-spacing: -0.01em;
   color: var(--text);
 }
 .prose strong {
@@ -218,7 +220,8 @@ a {
 .prose figcaption {
   margin-top: 10px;
   text-align: center;
-  font-size: 13px;
+  font-style: italic;
+  font-size: 14px;
   color: var(--muted);
 }
 .prose code {
@@ -275,10 +278,10 @@ a {
     --gutter: 20px;
   }
   .page-title {
-    font-size: 28px;
+    font-size: 30px;
   }
   .prose {
-    font-size: 16.5px;
+    font-size: 17px;
   }
 }
 

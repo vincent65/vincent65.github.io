@@ -38,7 +38,7 @@ git add . && git commit -m "New post" && git push
 | --------- | ------------------- |
 | Framework | Astro               |
 | Hosting   | GitHub Pages        |
-| Fonts     | Inter, JetBrains Mono |
+| Fonts     | Lora, JetBrains Mono |
 
 ### Code looks like this
 

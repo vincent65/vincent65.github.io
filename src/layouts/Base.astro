@@ -61,7 +61,7 @@ const imageUrl = new URL(image, Astro.site);
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
-    <Header />
+    <Header narrow={narrow} />
     <main>
       <slot />
     </main>
@@ -71,7 +71,7 @@ const imageUrl = new URL(image, Astro.site);
 
 <style>
   main {
-    padding-top: 64px;
+    padding-top: 56px;
   }
   @media (max-width: 640px) {
     main {

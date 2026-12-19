@@ -8,8 +8,8 @@ const posts = await getPosts();
 const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort((a, b) => a.localeCompare(b));
 ---
 
-<Base title="Blog" description="Notes and essays by Vincent Yip on machine learning systems, GPU kernels, LLM inference, and whatever else I'm learning.">
-  <div class="wrap">
+<Base narrow title="Blog" description="Notes and essays by Vincent Yip on machine learning systems, GPU kernels, LLM inference, and whatever else I'm learning.">
+  <div class="wrap wrap-narrow">
     <div class="head">
       <div>
         <h1 class="page-title">Blog</h1>
@@ -85,7 +85,7 @@ const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort((a, b) => a.lo
     position: relative;
     display: flex;
     align-items: center;
-    flex: 0 0 260px;
+    flex: 0 0 220px;
     color: var(--faint);
   }
   .search :global(svg) {
